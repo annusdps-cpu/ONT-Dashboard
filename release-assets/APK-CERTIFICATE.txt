@@ -1,0 +1,14 @@
+ONT Dashboard 4.0.0
+Signing certificate
+
+DN:
+  CN=ONT Dashboard, OU=Local, O=Local, L=Local, ST=Local, C=US
+
+Certificate SHA-256:
+  84b45c4eb4ebb22f158c87897afe92438cbd002f4e67bff4b23a259b23f4c694
+
+Certificate SHA-1:
+  a1c8a4b2709801593b103a1162d501f11c8a44b3
+
+The production APK and the demo APK are signed with the same key. The package
+names are different, so they can be installed side by side.

@@ -1,0 +1,9 @@
+{
+  "router_url": "http://192.168.100.1",
+  "host": "127.0.0.1",
+  "port": 5000,
+  "request_timeout": 12,
+  "session_idle_minutes": 30,
+  "max_sessions": 20,
+  "cookie_secure": false
+}

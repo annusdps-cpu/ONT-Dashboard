@@ -1,0 +1,38 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+server.log
+config.json
+
+# Android build output
+android-native/build/
+android-native/build-demo/
+android-native/app/src/main/assets/
+android-native/*.jks
+android-native/*.keystore
+android-native/local.properties
+android-native/.gradle/
+android/.gradle/
+android/app/build/
+android/local.properties
+
+# Release binaries (attach these to a GitHub Release instead)
+*.apk
+*.aab
+*.idsig
+release-assets/*.apk
+release-assets/*.aab
+release-assets/*.idsig
+
+# Local editor and OS files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Generated caches
+tmp/
+.pytest_cache/

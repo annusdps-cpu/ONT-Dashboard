@@ -1,0 +1,801 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070b10">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="An unofficial, private local dashboard for the Huawei EchoLife HS8145C5 ONT.">
+  <meta name="app-version" content="{{ app_version }}">
+  <meta name="ont-demo" content="false">
+  <title>ONT Dashboard</title>
+  <script src="/static/theme-init.js"></script>
+  <link rel="icon" href="/static/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
+  <link rel="stylesheet" href="/static/style.css?v={{ app_version }}">
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true">
+    <symbol id="icon-logo" viewBox="0 0 24 24">
+      <rect x="3.25" y="13.25" width="17.5" height="7" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M7 16.75h.01M10 16.75h.01" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M8 9.7a5.8 5.8 0 0 1 8 0M10.2 11.7a2.8 2.8 0 0 1 3.6 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      <circle cx="12" cy="13.35" r=".85" fill="currentColor"/>
+    </symbol>
+    <symbol id="icon-devices" viewBox="0 0 24 24">
+      <rect x="3" y="4.5" width="12.5" height="9" rx="1.7" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M7.5 17.5h4M9.5 13.5v4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      <rect x="16" y="10" width="5" height="9.5" rx="1.3" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M18.1 17.5h.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-wifi" viewBox="0 0 24 24">
+      <path d="M3.2 9.2a13.1 13.1 0 0 1 17.6 0M6.3 12.5a8.6 8.6 0 0 1 11.4 0M9.4 15.7a4 4 0 0 1 5.2 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      <circle cx="12" cy="18.9" r="1.15" fill="currentColor"/>
+    </symbol>
+    <symbol id="icon-system" viewBox="0 0 24 24">
+      <path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h9M17 17h3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      <circle cx="15" cy="7" r="2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <circle cx="9" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <circle cx="15" cy="17" r="2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    </symbol>
+    <symbol id="icon-settings" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="3.1" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M19.4 13.4a7.8 7.8 0 0 0 0-2.8l2-1.5-2-3.4-2.3 1a8.2 8.2 0 0 0-2.4-1.4L14.3 3h-4.1l-.4 2.3A8.2 8.2 0 0 0 7.4 6.7l-2.3-1-2 3.4 2 1.5a7.8 7.8 0 0 0 0 2.8l-2 1.5 2 3.4 2.3-1a8.2 8.2 0 0 0 2.4 1.4l.4 2.3h4.1l.4-2.3a8.2 8.2 0 0 0 2.4-1.4l2.3 1 2-3.4-2-1.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-refresh" viewBox="0 0 24 24">
+      <path d="M19 8.5A7.5 7.5 0 1 0 19.4 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M19 4.5v4.2h-4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-auto" viewBox="0 0 24 24">
+      <path d="M20 12a8 8 0 1 1-2.6-5.9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      <path d="M20 4.4v4.2h-4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M12 8.6V12l2.2 1.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-logout" viewBox="0 0 24 24">
+      <path d="M10 4.5H6.2A1.7 1.7 0 0 0 4.5 6.2v11.6a1.7 1.7 0 0 0 1.7 1.7H10M14.5 8l4 4-4 4M9 12h9.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-eye" viewBox="0 0 24 24">
+      <path d="M2.8 12S6.2 6.2 12 6.2 21.2 12 21.2 12 17.8 17.8 12 17.8 2.8 12 2.8 12Z" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <circle cx="12" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    </symbol>
+    <symbol id="icon-eye-off" viewBox="0 0 24 24">
+      <path d="M3.5 3.5l17 17M9.8 6.6A9.9 9.9 0 0 1 12 6.4c5.8 0 9.2 5.6 9.2 5.6a16.4 16.4 0 0 1-2.5 3.1M6.4 7.7A16.6 16.6 0 0 0 2.8 12s3.4 5.6 9.2 5.6a9.8 9.8 0 0 0 3.8-.75" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      <path d="M10.2 10.2a2.55 2.55 0 0 0 3.6 3.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24">
+      <circle cx="10.7" cy="10.7" r="6.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M15.3 15.3L20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-ethernet" viewBox="0 0 24 24">
+      <rect x="3.5" y="8.5" width="17" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M8 8.5V5.5M12 8.5V5.5M16 8.5V5.5M7.5 13h.01M10.5 13h.01M13.5 13h.01M16.5 13h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-phone" viewBox="0 0 24 24">
+      <rect x="6.5" y="2.8" width="11" height="18.4" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M10.5 5.5h3M11.2 18.4h1.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-laptop" viewBox="0 0 24 24">
+      <rect x="4.5" y="5" width="15" height="10" rx="1.7" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M2.8 18h18.4M9.5 18l.6-3h3.8l.6 3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-shield" viewBox="0 0 24 24">
+      <path d="M12 2.8 19 5.6v5.2c0 4.7-3 8.2-7 10.4-4-2.2-7-5.7-7-10.4V5.6L12 2.8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="m8.7 11.7 2.2 2.2 4.4-4.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-block" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M6.1 6.1 17.9 17.9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-edit" viewBox="0 0 24 24">
+      <path d="M4.5 19.5 5.2 15 15.8 4.4a2 2 0 0 1 2.8 0l1 1a2 2 0 0 1 0 2.8L9 18.8l-4.5.7Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="m14.4 5.8 3.8 3.8" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    </symbol>
+    <symbol id="icon-unlock" viewBox="0 0 24 24">
+      <rect x="5" y="10" width="14" height="10.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M8 10V7.5a4 4 0 0 1 7.5-1.9M12 14v2.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-alert" viewBox="0 0 24 24">
+      <path d="M12 3.5 21 19.5H3L12 3.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="M12 9v4.2M12 16.4h.01" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-copy" viewBox="0 0 24 24">
+      <rect x="8" y="8" width="11" height="11" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M16 8V6.8A1.8 1.8 0 0 0 14.2 5H6.8A1.8 1.8 0 0 0 5 6.8v7.4A1.8 1.8 0 0 0 6.8 16H8" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    </symbol>
+    <symbol id="icon-restart" viewBox="0 0 24 24">
+      <path d="M20 11.5a8 8 0 1 0-2.4 5.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M20 5.2v6.3h-6.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M12 8.7v3.7l2.3 1.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-info" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M12 10.7v5.1M12 7.6h.01" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-lock" viewBox="0 0 24 24">
+      <rect x="5" y="10" width="14" height="10.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M8 10V7.5a4 4 0 0 1 8 0V10M12 14v2.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-user" viewBox="0 0 24 24">
+      <circle cx="12" cy="8" r="3.6" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M4.8 20a7.2 7.2 0 0 1 14.4 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-fingerprint" viewBox="0 0 24 24">
+      <path d="M6.4 10.1a6.8 6.8 0 0 1 11.2 0M8.3 13.1a4.2 4.2 0 0 1 7.4 0M10.2 16.1a1.9 1.9 0 0 1 3.6 0M4.8 13.4a8.5 8.5 0 0 1 14.4 0M7 19.4a10.2 10.2 0 0 1-1.4-2.2M17 19.4a10.2 10.2 0 0 0 1.4-2.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-bell" viewBox="0 0 24 24">
+      <path d="M18 9.4a6 6 0 1 0-12 0c0 6-2 7.1-2 7.1h16s-2-1.1-2-7.1ZM10 20h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-external" viewBox="0 0 24 24">
+      <path d="M14 4.5h5.5V10M19.5 4.5 11 13M9.5 6.5H5.8A1.8 1.8 0 0 0 4 8.3v9.9A1.8 1.8 0 0 0 5.8 20h9.9a1.8 1.8 0 0 0 1.8-1.8v-3.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-trash" viewBox="0 0 24 24">
+      <path d="M4.5 6.5h15M9 6.5V4.8A1.8 1.8 0 0 1 10.8 3h2.4A1.8 1.8 0 0 1 15 4.8v1.7M6.5 6.5l.8 12.2A1.8 1.8 0 0 0 9.1 20.5h5.8a1.8 1.8 0 0 0 1.8-1.8l.8-12.2M10 10.5v6M14 10.5v6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-link" viewBox="0 0 24 24">
+      <path d="M9.5 14.5 14.5 9.5M8.2 16.6l-1.5 1.5a3.6 3.6 0 0 1-5.1-5.1l3-3a3.6 3.6 0 0 1 5.1 0M15.8 7.4l1.5-1.5a3.6 3.6 0 0 1 5.1 5.1l-3 3a3.6 3.6 0 0 1-5.1 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+  </svg>
+
+  <div class="ambient" aria-hidden="true"></div>
+
+  <div id="bootView" class="boot-view">
+    <span class="brand-mark boot-mark" aria-hidden="true"><img src="/static/logo.png" alt=""></span>
+    <p class="eyebrow">ONT Dashboard</p>
+    <p class="muted">Checking your session…</p>
+    <span class="spinner" aria-hidden="true"></span>
+  </div>
+
+  <noscript>
+    <div class="noscript-card">
+      <strong>JavaScript is required</strong>
+      <p>This dashboard needs JavaScript to sign in and load data from your router.</p>
+    </div>
+  </noscript>
+
+  <main id="loginView" class="login-view" hidden>
+    <div class="login-panel">
+      <section id="restartCountdown" class="restart-countdown" role="status" aria-live="polite" hidden>
+        <div class="restart-countdown-head">
+          <span class="restart-countdown-icon" aria-hidden="true"><svg class="icon"><use href="#icon-restart"></use></svg></span>
+          <div>
+            <p class="eyebrow">Router restart</p>
+            <h2>Waiting for the router to come back</h2>
+          </div>
+          <span id="restartCountdownValue" class="restart-countdown-value">90s</span>
+        </div>
+        <p id="restartCountdownText" class="muted">The router is restarting. Reconnect to Wi-Fi when it returns, then sign in again.</p>
+        <div class="restart-countdown-track" aria-hidden="true"><span id="restartCountdownBar"></span></div>
+      </section>
+
+      <section class="login-intro" aria-labelledby="loginHeadline">
+        <span class="brand-mark login-mark" aria-hidden="true"><img src="/static/logo.png" alt=""></span>
+        <p class="eyebrow">ONT Dashboard</p>
+        <h1 id="loginHeadline">Your router,<br><span class="accent">clearly.</span></h1>
+        <p class="lede">See who is online and manage your Wi-Fi from a private dashboard that runs on your own device.</p>
+        <ul class="feature-list">
+          <li><svg class="icon" aria-hidden="true"><use href="#icon-devices"></use></svg><span>Live Wi-Fi and LAN device list</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#icon-wifi"></use></svg><span>Simple network name and password changes</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#icon-shield"></use></svg><span>Credentials stay in memory, never on disk</span></li>
+        </ul>
+      </section>
+
+      <section class="login-card" aria-labelledby="loginTitle">
+        <div class="login-card-head">
+          <p class="eyebrow">Router access</p>
+          <h2 id="loginTitle">Sign in</h2>
+          <p class="muted">Use the administrator account for your router.</p>
+          <div class="router-host">
+            <span class="dot" aria-hidden="true"></span>
+            <span id="loginRouterUrl" class="mono">{{ router_url }}</span>
+            <button id="routerSettingsBtn" class="router-change" type="button" hidden>Change</button>
+          </div>
+        </div>
+
+        <div id="loginNotice" class="alert alert-info" role="status" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#icon-info"></use></svg>
+          <p></p>
+        </div>
+
+        <button id="biometricLoginBtn" class="btn btn-secondary btn-block biometric-login" type="button" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#icon-fingerprint"></use></svg>
+          <span id="biometricLoginLabel">Unlock with biometrics</span>
+        </button>
+
+        <form id="loginForm" novalidate>
+          <label class="field" for="loginUsername">
+            <span class="field-label">Username</span>
+            <span class="input-with-icon">
+              <svg class="icon input-icon" aria-hidden="true"><use href="#icon-user"></use></svg>
+              <input id="loginUsername" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Router username" required>
+            </span>
+          </label>
+
+          <label class="field" for="loginPassword">
+            <span class="field-label">Password</span>
+            <span class="password-field">
+              <input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Router password" required>
+              <button type="button" class="reveal-btn" data-reveal="loginPassword" aria-label="Show password" aria-pressed="false">
+                <svg class="icon icon-eye" aria-hidden="true"><use href="#icon-eye"></use></svg>
+                <svg class="icon icon-eye-off" aria-hidden="true"><use href="#icon-eye-off"></use></svg>
+              </button>
+            </span>
+          </label>
+
+          <p id="loginError" class="form-error" role="alert" hidden></p>
+
+          <button id="loginBtn" class="btn btn-primary btn-block" type="submit">
+            <span class="btn-label">Connect to router</span>
+            <span class="spinner btn-spinner" aria-hidden="true" hidden></span>
+          </button>
+        </form>
+
+        <div id="loginProgress" class="login-progress" role="status" aria-live="polite" hidden>
+          <p id="loginProgressTitle" class="login-progress-title">Connecting to router…</p>
+          <ol class="login-steps">
+            <li data-login-step="contact"><span class="login-step-dot" aria-hidden="true"></span><span>Contacting router</span></li>
+            <li data-login-step="signin"><span class="login-step-dot" aria-hidden="true"></span><span>Signing in</span></li>
+            <li data-login-step="load"><span class="login-step-dot" aria-hidden="true"></span><span>Loading dashboard</span></li>
+          </ol>
+          <p id="loginProgressHint" class="login-progress-hint" hidden>Waiting for the router… This can take a little longer on a busy network.</p>
+        </div>
+
+        <div class="login-note">
+          <svg class="icon" aria-hidden="true"><use href="#icon-lock"></use></svg>
+          <p>Your password is sent directly to the router and held only in memory for this session. It is never saved unless you set up the encrypted biometric vault.</p>
+        </div>
+        <p class="login-lock-note">Three failed attempts lock the router for 60 seconds.</p>
+      </section>
+    </div>
+  </main>
+
+  <div id="appView" class="app-view" hidden>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="#devices" aria-label="ONT Dashboard home">
+          <span class="brand-mark brand-mark-small" aria-hidden="true"><img src="/static/logo.png" alt=""></span>
+          <span class="brand-text">
+            <span class="eyebrow">Router <span id="headerModel">HS8145C5</span></span>
+            <strong>ONT Dashboard</strong>
+          </span>
+        </a>
+        <div class="topbar-actions">
+          <span id="connectionPill" class="pill pill-neutral">
+            <span class="dot" aria-hidden="true"></span>
+            <span id="connectionText">Connected</span>
+          </span>
+          <button id="autoRefreshBtn" class="icon-btn auto-btn" type="button" aria-label="Auto-refresh is on" aria-pressed="true" title="Auto-refresh is on">
+            <svg class="icon" aria-hidden="true"><use href="#icon-auto"></use></svg>
+          </button>
+          <button id="refreshBtn" class="icon-btn" type="button" aria-label="Refresh this page" title="Refresh this page">
+            <svg class="icon" aria-hidden="true"><use href="#icon-refresh"></use></svg>
+          </button>
+          <button id="logoutBtn" class="icon-btn" type="button" aria-label="Sign out" title="Sign out">
+            <svg class="icon" aria-hidden="true"><use href="#icon-logout"></use></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div id="offlineBanner" class="offline-banner" role="alert" hidden>
+      <svg class="icon" aria-hidden="true"><use href="#icon-alert"></use></svg>
+      <p><strong>Connection lost.</strong> <span id="offlineText">Auto-refresh is paused until the router responds again.</span></p>
+      <button id="offlineRetryBtn" class="btn btn-secondary btn-sm" type="button">Retry</button>
+    </div>
+
+    <nav class="tabbar" aria-label="Dashboard sections">
+      <button class="tab is-active" type="button" data-view="devices" aria-current="page">
+        <svg class="icon" aria-hidden="true"><use href="#icon-devices"></use></svg>
+        <span>Devices</span>
+        <span id="devicesTabBadge" class="tab-badge" hidden>0</span>
+      </button>
+      <button class="tab" type="button" data-view="wifi">
+        <svg class="icon" aria-hidden="true"><use href="#icon-wifi"></use></svg>
+        <span>Wi-Fi</span>
+      </button>
+      <button class="tab" type="button" data-view="router">
+        <svg class="icon" aria-hidden="true"><use href="#icon-system"></use></svg>
+        <span>Router</span>
+      </button>
+      <button class="tab" type="button" data-view="settings">
+        <svg class="icon" aria-hidden="true"><use href="#icon-settings"></use></svg>
+        <span>Settings</span>
+      </button>
+    </nav>
+
+    <div id="pullIndicator" class="pull-indicator" aria-hidden="true" hidden>
+      <span class="pull-spinner" aria-hidden="true"></span>
+      <span id="pullLabel">Pull to refresh</span>
+    </div>
+
+    <main class="app-main">
+      <section id="view-devices" class="view" data-view-panel="devices">
+        <div class="page-head">
+          <div class="page-title">
+            <p class="eyebrow">Network</p>
+            <h1>Connected devices</h1>
+            <p id="devicesSubtitle" class="muted">Loading your network…</p>
+          </div>
+          <div class="stat-strip" aria-label="Device summary">
+            <div class="stat"><span id="statOnline" class="stat-value">—</span><span class="stat-label">Online</span></div>
+            <div class="stat"><span id="statWifi" class="stat-value">—</span><span class="stat-label">Wi-Fi</span></div>
+            <div class="stat"><span id="statEthernet" class="stat-value">—</span><span class="stat-label">Ethernet</span></div>
+          </div>
+        </div>
+
+        <div id="filterNotice" class="alert alert-warning" role="status" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#icon-alert"></use></svg>
+          <p></p>
+        </div>
+
+        <section id="blockedSection" class="blocked-section" aria-labelledby="blockedTitle" hidden>
+          <div class="blocked-head">
+            <div class="blocked-heading">
+              <p class="eyebrow">Access control</p>
+              <h2 id="blockedTitle">
+                Blocked devices
+                <span id="blockedCount" class="count-badge">0</span>
+              </h2>
+              <p id="blockedSubtitle" class="muted"></p>
+            </div>
+            <span id="blockedStatePill" class="pill pill-neutral">Checking…</span>
+          </div>
+          <div id="blockedList" class="blocked-list" aria-live="polite"></div>
+        </section>
+
+        <div class="toolbar">
+          <label class="search-field" for="deviceSearch">
+            <svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg>
+            <input id="deviceSearch" type="search" placeholder="Search name, IP or MAC" autocomplete="off" spellcheck="false">
+          </label>
+          <div id="deviceFilters" class="segmented" role="group" aria-label="Filter devices">
+            <button class="segment is-active" type="button" data-filter="all">All</button>
+            <button class="segment" type="button" data-filter="online">Online</button>
+            <button class="segment" type="button" data-filter="wifi">Wi-Fi</button>
+            <button class="segment" type="button" data-filter="ethernet">Ethernet</button>
+          </div>
+          <label class="sort-field" for="deviceSort">
+            <span>Sort</span>
+            <select id="deviceSort" autocomplete="off">
+              <option value="name">Name A–Z</option>
+              <option value="status">Online first</option>
+              <option value="connection">Connection</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="devicesError" class="alert alert-error" role="alert" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#icon-alert"></use></svg>
+          <p></p>
+        </div>
+
+        <div id="devicesList" class="device-list" aria-live="polite">
+          <div class="device-card skeleton-card" aria-hidden="true"><span class="skeleton skeleton-icon"></span><div class="skeleton-lines"><span class="skeleton skeleton-line wide"></span><span class="skeleton skeleton-line"></span><span class="skeleton skeleton-line short"></span></div></div>
+          <div class="device-card skeleton-card" aria-hidden="true"><span class="skeleton skeleton-icon"></span><div class="skeleton-lines"><span class="skeleton skeleton-line wide"></span><span class="skeleton skeleton-line"></span><span class="skeleton skeleton-line short"></span></div></div>
+          <div class="device-card skeleton-card" aria-hidden="true"><span class="skeleton skeleton-icon"></span><div class="skeleton-lines"><span class="skeleton skeleton-line wide"></span><span class="skeleton skeleton-line"></span><span class="skeleton skeleton-line short"></span></div></div>
+        </div>
+
+        <div id="devicesEmpty" class="empty-state" hidden>
+          <span class="empty-icon"><svg class="icon" aria-hidden="true"><use href="#icon-devices"></use></svg></span>
+          <h2>No devices to show</h2>
+          <p>Try clearing the filter or refreshing the device list.</p>
+        </div>
+      </section>
+
+      <section id="view-wifi" class="view" data-view-panel="wifi" hidden>
+        <div class="page-head">
+          <div class="page-title">
+            <p class="eyebrow">Wireless</p>
+            <h1>Wi-Fi networks</h1>
+            <p class="muted">Change a network name or password. Tap Show to read a saved password when the router exposes it.</p>
+          </div>
+        </div>
+
+        <div class="alert alert-warning">
+          <svg class="icon" aria-hidden="true"><use href="#icon-alert"></use></svg>
+          <p>Changing a network name or password disconnects devices using that network. Reconnect them with the new details.</p>
+        </div>
+
+        <div id="wifiError" class="alert alert-error" role="alert" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#icon-alert"></use></svg>
+          <p></p>
+        </div>
+
+        <div id="wifiHiddenNote" class="alert alert-info" role="status" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#icon-info"></use></svg>
+          <p></p>
+        </div>
+
+        <div id="wifiList" class="wifi-grid" aria-live="polite">
+          <div class="wifi-card skeleton-card" aria-hidden="true"><span class="skeleton skeleton-line short"></span><span class="skeleton skeleton-line wide tall"></span><span class="skeleton skeleton-line"></span><span class="skeleton skeleton-line"></span><span class="skeleton skeleton-line short"></span></div>
+          <div class="wifi-card skeleton-card" aria-hidden="true"><span class="skeleton skeleton-line short"></span><span class="skeleton skeleton-line wide tall"></span><span class="skeleton skeleton-line"></span><span class="skeleton skeleton-line"></span><span class="skeleton skeleton-line short"></span></div>
+        </div>
+      </section>
+
+      <section id="view-router" class="view" data-view-panel="router" hidden>
+        <div class="page-head">
+          <div class="page-title">
+            <p class="eyebrow">Read-only</p>
+            <h1>Router</h1>
+            <p class="muted">Identity and live status reported by the router. Nothing on this page changes the router.</p>
+          </div>
+          <span id="routerStatusPill" class="pill pill-neutral">—</span>
+        </div>
+
+        <div id="defaultPasswordWarning" class="alert alert-warning" role="status" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#icon-alert"></use></svg>
+          <p>The router reports that its administrator password is still the default. Consider changing it in the router's own settings.</p>
+        </div>
+
+        <div id="routerError" class="alert alert-error" role="alert" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#icon-alert"></use></svg>
+          <p></p>
+        </div>
+
+        <div class="system-grid">
+          <article class="card">
+            <div class="card-head">
+              <h2>Router identity</h2>
+              <span id="ontStatus" class="pill pill-neutral">—</span>
+            </div>
+            <dl id="routerIdentityDetails" class="detail-list"></dl>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <h2>PON &amp; optical</h2>
+            </div>
+            <dl id="routerPonDetails" class="detail-list"></dl>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <h2>Performance</h2>
+            </div>
+            <dl id="routerUsageDetails" class="detail-list"></dl>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <h2>Connection</h2>
+            </div>
+            <dl id="routerAddressDetails" class="detail-list"></dl>
+            <p class="setting-status muted">Change this address in Settings → Router connection.</p>
+          </article>
+        </div>
+
+        <article class="card router-web-card">
+          <div class="card-head">
+            <h2>Router web interface</h2>
+            <svg class="icon" aria-hidden="true"><use href="#icon-external"></use></svg>
+          </div>
+          <p class="muted">Open the router's own pages in your browser. No dashboard credentials are passed to the browser.</p>
+          <button id="openRouterWebBtn" class="btn btn-secondary btn-block" type="button">
+            <svg class="icon" aria-hidden="true"><use href="#icon-external"></use></svg>
+            <span>Open router web interface</span>
+          </button>
+        </article>
+      </section>
+
+      <section id="view-settings" class="view" data-view-panel="settings" hidden>
+        <div class="page-head">
+          <div class="page-title">
+            <p class="eyebrow">Preferences</p>
+            <h1>Settings</h1>
+            <p class="muted">Preferences for this app. Router settings, filters, and Wi-Fi stay on the router.</p>
+          </div>
+        </div>
+
+        <div class="settings-stack">
+          <article class="card" id="appearanceCard">
+            <div class="card-head">
+              <h2>Appearance</h2>
+            </div>
+            <div class="setting-row">
+              <div class="setting-copy">
+                <strong>Theme</strong>
+                <p class="muted">Auto follows your phone's light or dark appearance. Dark keeps the original look; Light uses a soft off-white page.</p>
+              </div>
+              <div id="themeChoices" class="segmented theme-segmented" role="group" aria-label="Theme">
+                <button class="segment" type="button" data-theme-choice="auto">Auto</button>
+                <button class="segment" type="button" data-theme-choice="dark">Dark</button>
+                <button class="segment" type="button" data-theme-choice="light">Light</button>
+              </div>
+            </div>
+            <p id="themeStatus" class="setting-status muted">Following your phone's appearance.</p>
+          </article>
+
+          <article class="card" id="networkFeaturesCard">
+            <div class="card-head">
+              <h2>Network features</h2>
+            </div>
+            <div class="setting-row">
+              <div class="setting-copy">
+                <strong>Show 5 GHz features</strong>
+                <p class="muted">This router is 2.4 GHz-only. Leave this off to hide its phantom 5 GHz network and keep block checks limited to the global filter plus 2.4 GHz Wi-Fi. Unblocking still clears every filter row.</p>
+              </div>
+              <label class="switch" for="fiveGhzToggle">
+                <input id="fiveGhzToggle" type="checkbox" role="switch">
+                <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+                <span class="sr-only">Show 5 GHz features</span>
+              </label>
+            </div>
+            <p id="fiveGhzStatus" class="setting-status muted">5 GHz features are off. Block verification uses 2.4 GHz networks only.</p>
+          </article>
+
+          <article class="card" id="routerConnectionCard">
+            <div class="card-head">
+              <h2>Router connection</h2>
+            </div>
+            <dl class="detail-list">
+              <div class="detail-row"><dt>Current address</dt><dd><span id="routerAddressValue" class="mono">—</span></dd></div>
+            </dl>
+            <div id="routerAddressSuggestionRow" class="suggestion-row" hidden>
+              <div>
+                <strong>Wi-Fi gateway detected</strong>
+                <p id="routerAddressSuggestionText" class="muted mono"></p>
+              </div>
+              <button id="routerAddressUseSuggestion" class="btn btn-secondary btn-sm" type="button">Use this</button>
+            </div>
+            <p class="setting-status muted">Changing the address signs you out and removes the saved biometric password. The default is <span class="mono">http://192.168.100.1</span>.</p>
+            <button id="routerAddressChangeBtn" class="btn btn-secondary btn-block" type="button">
+              <svg class="icon" aria-hidden="true"><use href="#icon-link"></use></svg>
+              Change router address
+            </button>
+          </article>
+
+          <article class="card" id="securityCard">
+            <div class="card-head">
+              <h2>Security &amp; privacy</h2>
+            </div>
+            <div class="setting-row">
+              <div class="setting-copy">
+                <strong>Biometric unlock</strong>
+                <p id="biometricStatus" class="muted">Checking this phone…</p>
+              </div>
+              <label class="switch" for="biometricToggle">
+                <input id="biometricToggle" type="checkbox" role="switch">
+                <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+                <span class="sr-only">Biometric unlock</span>
+              </label>
+            </div>
+            <div id="vaultRow" class="setting-row vault-row" hidden>
+              <div class="setting-copy">
+                <strong>Saved router password</strong>
+                <p id="vaultStatus" class="muted">No password is saved.</p>
+              </div>
+              <button id="forgetVaultBtn" class="btn btn-secondary btn-sm" type="button">Forget</button>
+            </div>
+            <div id="wifiStepUpRow" class="setting-row vault-row" hidden>
+              <div class="setting-copy">
+                <strong>Protect Wi-Fi passwords</strong>
+                <p class="muted">Require biometrics or your phone PIN before showing or changing a Wi-Fi password. On by default when biometric unlock is enabled.</p>
+              </div>
+              <label class="switch" for="wifiStepUpToggle">
+                <input id="wifiStepUpToggle" type="checkbox" role="switch">
+                <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+                <span class="sr-only">Protect Wi-Fi passwords</span>
+              </label>
+            </div>
+            <p class="setting-status muted">Turn the toggle on while signed in to save the router password in an encrypted vault. It is never written to the dashboard logs. After 30 seconds in the background, protected actions ask you to unlock again.</p>
+          </article>
+
+          <article class="card" id="notificationsCard">
+            <div class="card-head">
+              <h2>Notifications</h2>
+              <span id="notificationsStatus" class="pill pill-neutral">Checking…</span>
+            </div>
+            <p class="muted">A restart notification is posted after 60 seconds so you know when to reconnect. The in-app countdown works even if notifications are off.</p>
+            <div class="button-row">
+              <button id="notificationsEnableBtn" class="btn btn-secondary btn-sm" type="button">Allow notifications</button>
+              <button id="notificationsSettingsBtn" class="btn btn-secondary btn-sm" type="button" hidden>Open system settings</button>
+            </div>
+            <p id="notificationsNote" class="setting-status muted" hidden></p>
+          </article>
+
+          <article class="card" id="sessionCard">
+            <div class="card-head">
+              <h2>Session</h2>
+            </div>
+            <dl id="sessionDetails" class="detail-list"></dl>
+            <button id="sessionLogoutBtn" class="btn btn-secondary btn-block" type="button">
+              <svg class="icon" aria-hidden="true"><use href="#icon-logout"></use></svg>
+              Sign out
+            </button>
+          </article>
+
+          <article class="card" id="helpCard">
+            <div class="card-head">
+              <h2>Help &amp; diagnostics</h2>
+            </div>
+            <dl id="diagnosticsDetails" class="detail-list"></dl>
+            <div class="button-row">
+              <button id="copyDiagnosticsBtn" class="btn btn-secondary btn-sm" type="button">
+                <svg class="icon" aria-hidden="true"><use href="#icon-copy"></use></svg>
+                Copy diagnostics
+              </button>
+              <button id="copyActionLogBtn" class="btn btn-secondary btn-sm" type="button">
+                <svg class="icon" aria-hidden="true"><use href="#icon-copy"></use></svg>
+                Copy action log
+              </button>
+            </div>
+            <details class="action-log">
+              <summary>Recent actions <span class="muted">(last 20, stored on this phone)</span></summary>
+              <ul id="actionLogList" class="action-log-list"></ul>
+              <p id="actionLogEmpty" class="muted">No actions recorded yet.</p>
+            </details>
+            <p class="setting-status muted">Diagnostics mask MAC addresses and never include passwords, tokens, or raw router pages.</p>
+          </article>
+
+          <article class="card" id="routerControlCard">
+            <div class="card-head">
+              <h2>Router control</h2>
+            </div>
+            <p class="muted">Restart the router if it stops responding. This saves its current configuration, disconnects everyone for about 1–2 minutes, and signs you out.</p>
+            <div id="restartWarning" class="restart-warning" role="alert" hidden>
+              <p><strong>Restart the router now?</strong> The connection will drop. Wait 1–2 minutes before signing in again.</p>
+              <div class="restart-actions">
+                <button id="restartCancelBtn" class="btn btn-secondary" type="button">Cancel</button>
+                <button id="restartConfirmBtn" class="btn btn-primary" type="button">
+                  <span class="btn-label">Yes, restart</span>
+                </button>
+              </div>
+            </div>
+            <button id="restartRouterBtn" class="btn btn-secondary btn-block" type="button">
+              <svg class="icon" aria-hidden="true"><use href="#icon-restart"></use></svg>
+              <span class="btn-label">Restart router</span>
+            </button>
+          </article>
+
+          <article class="card card-danger" id="dataResetCard">
+            <div class="card-head">
+              <h2>Data &amp; reset</h2>
+            </div>
+            <p class="muted">Clear this app's saved data and sign out. This does not change router settings, MAC filters, or Wi-Fi.</p>
+            <button id="clearAppDataBtn" class="btn btn-danger btn-block" type="button">
+              <svg class="icon" aria-hidden="true"><use href="#icon-trash"></use></svg>
+              Clear app data
+            </button>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span>Local dashboard <span class="footer-version">v{{ app_version }}</span></span>
+      <span class="footer-status">
+        <span id="autoRefreshStatus">Auto-refresh on</span>
+        <span id="lastUpdated">Not refreshed yet</span>
+      </span>
+    </footer>
+  </div>
+
+  <div id="deviceDialog" class="dialog" role="dialog" aria-modal="true" aria-labelledby="deviceDialogTitle" hidden>
+    <div class="dialog-backdrop" data-dialog-close></div>
+    <div class="dialog-panel" role="document">
+      <div class="dialog-head">
+        <span class="dialog-icon" aria-hidden="true">
+          <svg class="icon"><use id="deviceDialogIcon" href="#icon-block"></use></svg>
+        </span>
+        <div class="dialog-heading">
+          <p id="deviceDialogEyebrow" class="eyebrow">Access control</p>
+          <h2 id="deviceDialogTitle">Block this device?</h2>
+        </div>
+        <button class="icon-btn dialog-close" type="button" data-dialog-close aria-label="Close">
+          <span aria-hidden="true">×</span>
+        </button>
+      </div>
+
+      <p id="deviceDialogBody" class="muted"></p>
+      <div id="deviceDialogTarget" class="dialog-target"></div>
+
+      <label id="deviceRenameBox" class="dialog-field" for="deviceRenameInput" hidden>
+        <span>Local label</span>
+        <input id="deviceRenameInput" type="text" maxlength="60" autocomplete="off" spellcheck="false" placeholder="e.g. Living room TV">
+      </label>
+
+      <div id="filterConfirmBox" class="dialog-warning" hidden>
+        <p><strong>MAC filtering is off.</strong> Blocking will turn on both the global MAC filter and the per-SSID Wi-Fi filter in blacklist mode. If the router already has entries in those filters, turning them on can disconnect other devices.</p>
+        <label class="check-row" for="filterConfirmCheck">
+          <input id="filterConfirmCheck" type="checkbox">
+          <span>I understand, and I want to turn on both MAC filters.</span>
+        </label>
+      </div>
+
+      <div id="deviceDialogWarning" class="alert alert-warning" role="alert" hidden>
+        <svg class="icon" aria-hidden="true"><use href="#icon-alert"></use></svg>
+        <p></p>
+      </div>
+
+      <div id="deviceDialogError" class="alert alert-error" role="alert" hidden>
+        <svg class="icon" aria-hidden="true"><use href="#icon-alert"></use></svg>
+        <p></p>
+      </div>
+
+      <div class="dialog-actions">
+        <button id="deviceDialogCancel" class="btn btn-secondary" type="button">Cancel</button>
+        <button id="deviceDialogConfirm" class="btn btn-danger" type="button">Block device</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="routerAddressDialog" class="dialog" role="dialog" aria-modal="true" aria-labelledby="routerAddressDialogTitle" hidden>
+    <div class="dialog-backdrop" data-address-close></div>
+    <div class="dialog-panel" role="document">
+      <div class="dialog-head">
+        <span class="dialog-icon dialog-icon-neutral" aria-hidden="true">
+          <svg class="icon"><use href="#icon-link"></use></svg>
+        </span>
+        <div class="dialog-heading">
+          <p class="eyebrow">Connection</p>
+          <h2 id="routerAddressDialogTitle">Router address</h2>
+        </div>
+        <button class="icon-btn dialog-close" type="button" data-address-close aria-label="Close">
+          <span aria-hidden="true">×</span>
+        </button>
+      </div>
+
+      <p class="muted dialog-copy">Use the address of the router's web interface. Changing it signs you out and removes the saved biometric password. The router itself is not changed.</p>
+
+      <label class="dialog-field" for="routerAddressInput">
+        <span>Address</span>
+        <input id="routerAddressInput" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="http://192.168.100.1">
+      </label>
+
+      <div id="addressDialogSuggestion" class="suggestion-row" hidden>
+        <div>
+          <strong>Detected Wi-Fi gateway</strong>
+          <p id="addressDialogSuggestionText" class="muted mono"></p>
+        </div>
+        <button id="addressDialogUseSuggestion" class="btn btn-secondary btn-sm" type="button">Use this</button>
+      </div>
+
+      <div id="routerAddressError" class="alert alert-error" role="alert" hidden>
+        <svg class="icon" aria-hidden="true"><use href="#icon-alert"></use></svg>
+        <p></p>
+      </div>
+
+      <div class="dialog-actions">
+        <button id="routerAddressCancel" class="btn btn-secondary" type="button">Cancel</button>
+        <button id="routerAddressSave" class="btn btn-primary" type="button">Save address</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="appDataDialog" class="dialog" role="dialog" aria-modal="true" aria-labelledby="appDataDialogTitle" hidden>
+    <div class="dialog-backdrop" data-appdata-close></div>
+    <div class="dialog-panel" role="document">
+      <div class="dialog-head">
+        <span class="dialog-icon" aria-hidden="true">
+          <svg class="icon"><use href="#icon-trash"></use></svg>
+        </span>
+        <div class="dialog-heading">
+          <p class="eyebrow">Data &amp; reset</p>
+          <h2 id="appDataDialogTitle">Clear app data?</h2>
+        </div>
+        <button class="icon-btn dialog-close" type="button" data-appdata-close aria-label="Close">
+          <span aria-hidden="true">×</span>
+        </button>
+      </div>
+
+      <p id="appDataDialogBody" class="muted dialog-copy">This removes saved data from this app and signs you out.</p>
+      <ul class="reset-list">
+        <li>Saved router address (resets to <span class="mono">http://192.168.100.1</span>)</li>
+        <li>Theme, display, and 5 GHz preferences</li>
+        <li>Local device labels and verification times</li>
+        <li>The encrypted biometric vault and saved router password</li>
+        <li>Diagnostics and the action log</li>
+      </ul>
+      <p class="dialog-copy"><strong>It does not change router settings, MAC filters, or Wi-Fi.</strong> This cannot be undone.</p>
+
+      <div class="dialog-actions">
+        <button id="appDataCancel" class="btn btn-secondary" type="button">Cancel</button>
+        <button id="appDataConfirm" class="btn btn-danger" type="button">Clear app data</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="/static/app.js?v={{ app_version }}" defer></script>
+</body>
+</html>

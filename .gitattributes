@@ -1,0 +1,10 @@
+* text=auto
+*.sh text eol=lf
+*.py text eol=lf
+*.java text eol=lf
+*.xml text eol=lf
+*.md text eol=lf
+*.apk binary
+*.png binary
+*.jpg binary
+*.jks binary
